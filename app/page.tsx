@@ -204,12 +204,13 @@ export default async function Home() {
             </Reveal>
 
             <Reveal delay={160} className="md:col-span-3">
-              <Spot className="h-full p-8">
+              <Spot href="https://kmclab.pl" className="h-full p-8">
                 <div className="flex items-start justify-between">
-                  <Tag>Wkrótce</Tag>
+                  <Tag live>Działa</Tag>
+                  <span className="text-mist group-hover:text-lime"><Arrow /></span>
                 </div>
-                <h3 className="mt-16 font-display text-3xl font-bold">KMC Lab</h3>
-                <p className="mt-3 text-mist">Wdrożenia AI i automarketing dla firm. Strona kmclab.pl już niedługo.</p>
+                <h3 className="mt-16 font-display text-3xl font-bold">KMC LAB</h3>
+                <p className="mt-3 text-mist">Strony WWW, narzędzia webowe i automatyzacje AI dla firm. Właśnie wystartowaliśmy — zajrzyj na kmclab.pl.</p>
               </Spot>
             </Reveal>
           </div>
