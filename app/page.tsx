@@ -5,6 +5,7 @@ import Nav, { Footer, PHONE, TEL, EMAIL } from "@/components/Nav";
 import Link from "next/link";
 import { posts, books } from "@/lib/content";
 import ChessPuzzle from "@/components/ChessPuzzle";
+import LabBot from "@/components/LabBot";
 import { getDailyPuzzle } from "@/lib/puzzle";
 
 export const revalidate = 3600;
@@ -209,7 +210,10 @@ export default async function Home() {
                   <Tag live>Działa</Tag>
                   <span className="text-mist group-hover:text-lime"><Arrow /></span>
                 </div>
-                <h3 className="mt-16 font-display text-3xl font-bold">KMC LAB</h3>
+                <div className="my-6 flex justify-center">
+                  <LabBot />
+                </div>
+                <h3 className="font-display text-3xl font-bold">KMC LAB</h3>
                 <p className="mt-3 text-mist">Strony WWW, narzędzia webowe i automatyzacje AI dla firm. Właśnie wystartowaliśmy — zajrzyj na kmclab.pl.</p>
               </Spot>
             </Reveal>

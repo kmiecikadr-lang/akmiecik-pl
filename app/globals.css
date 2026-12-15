@@ -80,6 +80,34 @@ body {
 .pulse-dot { box-shadow: 0 0 0 0 rgba(198,255,61,.7); animation: pulse 2s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 12px rgba(198,255,61,0); } 100% { box-shadow: 0 0 0 0 rgba(198,255,61,0); } }
 
+/* robocik KMC LAB (stan bazowy = kadr końcowy, gdy animacje są wyłączone) */
+.labbot * { transform-box: fill-box; }
+.lb-body { transform-origin: 50% 100%; transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+.group:hover .lb-body { transform: translateY(-6px) rotate(-3deg); }
+.lb-arm { transform-origin: 0% 0%; animation: lbTap .32s ease-in-out infinite alternate; }
+.lb-eyes { transform-origin: center; animation: lbBlink 4s infinite; }
+.lb-antenna { animation: lbGlow 1.6s ease-in-out infinite; }
+.lb-core { animation: lbGlow 1s ease-in-out infinite; }
+.lb-line { transform-origin: 0 50%; animation: lbType 4s infinite; }
+.lb-l2 { animation-name: lbType2; } .lb-l3 { animation-name: lbType3; }
+.lb-btn { fill: #c6ff3d; animation: lbBtn 4s infinite; }
+.lb-check { opacity: 1; animation: lbCheck 4s infinite; }
+.lb-cursor { transform-box: view-box; transform: translate(216px, 71px); animation: lbCursor 4s infinite; }
+@keyframes lbTap { from { transform: rotate(0); } to { transform: rotate(7deg); } }
+@keyframes lbBlink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes lbGlow { 50% { opacity: .35; } }
+@keyframes lbType  { 0% { transform: scaleX(0); } 12%, 100% { transform: scaleX(1); } }
+@keyframes lbType2 { 0%, 12% { transform: scaleX(0); } 26%, 100% { transform: scaleX(1); } }
+@keyframes lbType3 { 0%, 26% { transform: scaleX(0); } 38%, 100% { transform: scaleX(1); } }
+@keyframes lbBtn { 0%, 62% { fill: rgba(255,255,255,.12); } 66%, 96% { fill: #c6ff3d; } 100% { fill: rgba(255,255,255,.12); } }
+@keyframes lbCheck { 0%, 64% { opacity: 0; } 68%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes lbCursor {
+  0%, 36% { transform: translate(232px, 24px); }
+  58% { transform: translate(216px, 71px) scale(1); }
+  62% { transform: translate(216px, 71px) scale(.8); }
+  66%, 100% { transform: translate(216px, 71px) scale(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
